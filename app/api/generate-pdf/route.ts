@@ -33,10 +33,11 @@ export async function POST(req: Request) {
 
   await page.setContent(html);
   const pdf = await page.pdf({ format: "A4" });
+  const bytes = new Uint8Array(pdf);
 
   await browser.close();
 
-  return new Response(pdf, {
+  return new Response(bytes, {
     headers: { "Content-Type": "application/pdf" },
   });
 }
